@@ -27,7 +27,7 @@ body {
 .screen { width: 100%; height: 100%; padding: 10px 20px; display: flex; flex-direction: column; }
 
 /* ---------- top bar ---------- */
-.top-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+.top-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 4px; }
 .brand { font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #ffb347; white-space: nowrap; }
 .phase-chip { background: #7a1f12; color: #ffe9c9; font-size: 16px; padding: 3px 10px; border-radius: 12px; letter-spacing: 1px; }
 .event-chip { flex: 1; background: #2b1608; border: 2px solid #c98a2e; border-radius: 10px; padding: 5px 12px; display: flex; gap: 12px; align-items: baseline; }
@@ -168,6 +168,35 @@ body {
 .title-flame { animation: bossBreathe 2.4s ease-in-out infinite; }
 .title-flame svg { width: 54px; height: 54px; }
 .game-title { font-size: 74px; letter-spacing: 6px; color: #ffb347; text-shadow: 0 0 26px rgba(255,122,26,0.65); margin: 2px 0; }
+.title-head { display: flex; align-items: center; gap: 14px; }
+.title-head .title-flame svg { width: 38px; height: 38px; }
+.title-head .game-title { font-size: 46px; margin: 0; }
+
+/* title spec sheet: deck composition, rules, all 12 events */
+.spec-deck { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; width: 100%; }
+.spec-deck-total { background: #7a1f12; border: 3px solid #ffd21a; border-radius: 12px; padding: 6px 12px; font-size: 24px; font-weight: bold; letter-spacing: 1px; color: #fff3d6; display: flex; align-items: center; white-space: nowrap; }
+.spec-total-num { font-size: 40px; color: #ffd21a; margin-right: 4px; }
+.spec-part { flex: 1; background: rgba(0,0,0,0.4); border: 2px solid #c98a2e; border-radius: 12px; padding: 5px 10px; font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+.spec-num { font-size: 30px; color: #ffd21a; }
+.spec-part-sub { font-size: 14px; font-weight: bold; color: #ffd9a0; line-height: 1.35; margin-top: 3px; }
+.spec-suit { display: inline-flex; align-items: center; gap: 3px; margin: 0 5px; font-size: 16px; }
+.spec-suit svg { width: 20px; height: 20px; }
+.spec-rules { display: flex; gap: 10px; margin-top: 6px; width: 100%; }
+.spec-rule { flex: 1; background: rgba(0,0,0,0.4); border: 2px solid #8a5a24; border-radius: 12px; padding: 5px 10px; font-size: 15px; line-height: 1.35; }
+.spec-rule-head { font-size: 21px; font-weight: bold; letter-spacing: 1px; color: #ffb347; margin-bottom: 3px; }
+.spec-events { margin-top: 6px; width: 100%; }
+.spec-events-head { font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #ffd21a; margin-bottom: 6px; }
+.spec-events-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.spec-event { background: #2b1608; border: 2px solid #c98a2e; border-radius: 10px; padding: 4px 7px; }
+.spec-event-name { font-size: 22px; font-weight: bold; letter-spacing: 1px; color: #ffe9c9; line-height: 1.1; }
+.spec-event-rule { font-size: 13px; color: #ffd9a0; line-height: 1.25; margin-top: 2px; }
+.spec-bosses { margin-top: 6px; }
+.spec-bosses .ladder-step { padding: 5px 14px; width: 320px; }
+.spec-bosses .ladder-step svg { width: 34px; height: 34px; }
+.spec-bosses .ladder-name { font-size: 18px; margin-top: 2px; }
+.spec-bosses .ladder-hp { font-size: 30px; line-height: 1.05; }
+.spec-bosses .ladder-intents { font-size: 14px; }
+.screen-title .btn-play { margin-top: 6px; font-size: 26px; padding: 8px 52px; }
 .title-sub { font-size: 19px; max-width: 1020px; line-height: 1.4; }
 .title-systems { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; justify-content: center; }
 .title-systems span { background: #2b1608; border: 2px solid #c98a2e; border-radius: 12px; padding: 6px 14px; font-size: 17px; font-weight: bold; }

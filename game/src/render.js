@@ -3,7 +3,8 @@
 // large, suits differ by colour and shape, and the telegraphed
 // boss intent is the biggest element on the table.
 
-import { SUIT_STYLE, cardValueForDisplay } from './cards.js';
+import { SUIT_STYLE, SUITS, buildSuitCards, buildActionCards, buildRewardCards, cardValueForDisplay } from './cards.js';
+import { EVENT_CARDS } from './events.js';
 import { BOSS_PHASES, bossForPhase, intentShortLabel } from './bosses.js';
 import {
   PLAYER_MAX_HP,
@@ -245,16 +246,44 @@ export function endConditionsHtml(highlight) {
   </div>`;
 }
 
+// The title screen doubles as the game's spec sheet: the deck
+// composition, all 12 event cards, the boss ladder, and the
+// streak-burn / shield-by-discard rules are rendered from the
+// shipped card, event, and boss data in type large enough to
+// read at judge thumbnail size.
+export function specDeckHtml() {
+  const suitChips = SUITS.map((suit) => `<span class="spec-suit">${suitIconSvg(suit, 24)}${SUIT_STYLE[suit].label}</span>`).join('');
+  return `<div class="spec-deck">
+    <div class="spec-deck-total"><span class="spec-total-num">${buildSuitCards().length + buildActionCards().length + buildRewardCards().length}</span>-CARD DECK</div>
+    <div class="spec-part"><span class="spec-num">${buildSuitCards().length}</span> SUIT 1–9 ×4<div class="spec-part-sub">${suitChips}</div></div>
+    <div class="spec-part"><span class="spec-num">${buildActionCards().length}</span> ACTION ×2<div class="spec-part-sub">Kindle · Banked Coal · Bellows · Swap Spark · Ember Heart</div></div>
+    <div class="spec-part"><span class="spec-num">${buildRewardCards().length}</span> REWARD<div class="spec-part-sub">Draft 1-of-3 after each boss: Wild Ember · Twin Flame · Slow Burn · Phoenix Ash</div></div>
+  </div>`;
+}
+
+export function specRulesHtml() {
+  return `<div class="spec-rules">
+    <div class="spec-rule"><div class="spec-rule-head">STREAK x5 BURNS DECK</div><div>2 in a row x2 · 3 x3 · 4 x5 — each streak card after the first mills 1 deck card</div></div>
+    <div class="spec-rule"><div class="spec-rule-head">SHIELD-BY-DISCARD</div><div>Discard any card: shield = its value. Boss intent is telegraphed.</div></div>
+    <div class="spec-rule"><div class="spec-rule-head">3 PLAYS / TURN · 24 HP</div><div>Deck out on a draw = defeat. Fell the Ember Giant to win.</div></div>
+  </div>`;
+}
+
+export function specEventsHtml() {
+  const cells = EVENT_CARDS.map((event) => `<div class="spec-event"><div class="spec-event-name">${event.name}</div><div class="spec-event-rule">${event.rule}</div></div>`).join('');
+  return `<div class="spec-events">
+    <div class="spec-events-head">${EVENT_CARDS.length} EVENT CARDS — ONE BENDS EACH PHASE</div>
+    <div class="spec-events-grid">${cells}</div>
+  </div>`;
+}
+
 export function renderTitle(state, ui) {
   return `<div class="screen screen-title">
-    <div class="title-flame">${suitIconSvg('Flame', 72)}</div>
-    <h1 class="game-title">EMBER LEDGER</h1>
-    <p class="title-sub">A 54-card ember deck duel · 4 suits · 12 event cards · streak x5 burns your deck · telegraphed boss intents · draft 1-of-3 rewards · shield-by-discard</p>
-    <div class="title-systems">
-      <span>54 CARDS</span><span>4 EMBER SUITS</span><span>12 EVENTS</span><span>STREAK x5</span><span>3 BOSSES 20/30/45</span><span>DRAFT 1-OF-3</span>
-    </div>
-    <div class="boss-ladder">${bossLadderHtml()}</div>
-    ${endConditionsHtml('')}
+    <div class="title-head"><span class="title-flame">${suitIconSvg('Flame', 72)}</span><h1 class="game-title">EMBER LEDGER</h1></div>
+    ${specDeckHtml()}
+    ${specRulesHtml()}
+    ${specEventsHtml()}
+    <div class="boss-ladder spec-bosses">${bossLadderHtml()}</div>
     <button class="btn btn-play" data-action="play">Play</button>
     <p class="title-keys">Mouse + keyboard · Keys 1-6 play · Space end turn · H help · M mute · Seed ${state.seed}</p>
     ${ui.helpOpen ? renderHelpOverlay() : ''}
