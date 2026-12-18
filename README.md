@@ -24,7 +24,7 @@ Balance: 200 simulated AI runs win 38.5% (target 25–45%), average 5.9 turns, z
 node serve.ts
 ```
 
-Then open http://localhost:8080 in a desktop browser. Screenshot staging lives at `?shot=cover&seed=7` (also `title`, `victory`, `defeat`): the cover stages a mid-duel with the drafted Twin Flame reward in hand, and the victory/defeat shots stage the real end screens.
+Then open http://localhost:8080 in a desktop browser. Screenshot staging lives at `?shot=cover&seed=7` (also `title`, `victory`, `defeat`): the cover stages a mid-duel with the drafted Twin Flame reward in hand, and the victory/defeat shots stage the real end screens with each run's drafted reward cards in the run ledger.
 
 Hand in with:
 

@@ -3,7 +3,11 @@
 // the shipped code at its most complete (cover duel, title,
 // victory, defeat). The cover duel stages the drafted Twin
 // Flame reward in hand, a 4-link x5 streak, and a 2-line log
-// so every system stays readable at judge size. Used via
+// so every system stays readable at judge size. The end
+// screens stage the rewards each run drafted (victory: Twin
+// Flame + Phoenix Ash; defeat: Wild Ember + Slow Burn in a
+// phase-3 deck-out), so the 1-of-3 draft stays visible in
+// the set beside the real win and loss screens. Used via
 // ?shot=cover|title|victory|defeat&seed=7.
 
 import { buildStartingDeck, buildRewardCards, buildSuitCards } from './cards.js';
@@ -100,6 +104,7 @@ export function stageVictoryShot(seed) {
   state.bossHp = 0;
   state.hand = [suitCard('Coal', 6), suitCard('Smoke', 3)];
   deckOfSize(state, 7, state.hand.map((c) => c.id));
+  state.deck = [...state.deck.slice(0, 5), rewardCard('twin-flame'), rewardCard('phoenix-ash')];
   state.stats = { totalDamage: 128, bestStreakCount: 5, bestMultiplier: 5, turnsTaken: 11 };
   state.log = ['The Ember Giant falls. The ledger balances.'];
   const ui = createUiState();
@@ -110,16 +115,16 @@ export function stageVictoryShot(seed) {
 export function stageDefeatShot(seed) {
   const state = createRun(seed);
   state.status = 'lost';
-  state.phase = 2;
-  state.event = eventByKey('wind');
-  state.loseReason = 'Your deck runs dry on a required draw.';
+  state.phase = 3;
+  state.event = eventByKey('ember-storm');
+  state.loseReason = 'Your deck runs dry — the Ember Giant stands at 12 HP.';
   state.playerHp = 6;
-  state.bossHp = 11;
+  state.bossHp = 12;
   state.hand = [suitCard('Coal', 5), suitCard('Smoke', 3)];
   state.deck = [];
-  state.discard = buildStartingDeck().slice(0, 8);
-  state.burned = 9;
-  state.stats = { totalDamage: 87, bestStreakCount: 3, bestMultiplier: 3, turnsTaken: 14 };
+  state.discard = [...buildStartingDeck().slice(0, 8), rewardCard('wild-ember'), rewardCard('slow-burn')];
+  state.burned = 11;
+  state.stats = { totalDamage: 104, bestStreakCount: 4, bestMultiplier: 5, turnsTaken: 16 };
   state.log = ['The deck ran dry. The ledger closes.'];
   const ui = createUiState();
   ui.screen = 'game';

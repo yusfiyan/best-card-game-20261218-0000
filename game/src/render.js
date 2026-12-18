@@ -47,7 +47,11 @@ export function bossPortraitSvg(phase, size = 150) {
 
 export function cardElement(card, options = {}) {
   const style = SUIT_STYLE[card.suit] || SUIT_STYLE.Action;
-  const sizeClass = options.size === 'chain' ? 'card card-chain' : options.size === 'draft' ? 'card card-draft' : 'card card-hand';
+  const sizeClass = options.size === 'chain' ? 'card card-chain'
+    : options.size === 'draft' ? 'card card-draft'
+    : options.size === 'reward' ? 'card card-reward'
+    : 'card card-hand';
+  const actionAttrs = options.inert ? '' : ` data-action="card" data-index="${options.index ?? -1}"`;
   const selected = options.selected ? ' card-selected' : '';
   const playable = options.playable === false ? ' card-dim' : '';
   const keyHint = options.keyHint ? `<span class="card-key">${options.keyHint}</span>` : '';
@@ -56,8 +60,8 @@ export function cardElement(card, options = {}) {
   const linkBadge = card.reward === 'twin-flame' ? '<span class="card-link-badge">STREAK x2 LINK</span>' : '';
   const multBadge = options.multiplier && options.multiplier > 1
     ? `<span class="card-mult-badge">x${options.multiplier}</span>` : '';
-  return `<div class="${sizeClass}${selected}${playable}" data-action="card" data-index="${options.index ?? -1}" style="--suit:${style.color};--suit-ink:${style.ink}">
-    <div class="card-top"><span class="${valueClass}">${displayValue}</span>${suitIconSvg(card.suit, options.size === 'chain' ? 30 : 40)}</div>
+  return `<div class="${sizeClass}${selected}${playable}"${actionAttrs} style="--suit:${style.color};--suit-ink:${style.ink}">
+    <div class="card-top"><span class="${valueClass}">${displayValue}</span>${suitIconSvg(card.suit, options.size === 'chain' ? 30 : 44)}</div>
     <div class="card-suit-name">${style.label}</div>
     <div class="card-name">${card.name}</div>
     <div class="card-text">${card.text}</div>
@@ -284,13 +288,37 @@ export function runStatsHtml(state) {
   </div>`;
 }
 
+// The run ledger on both end screens: the reward cards this
+// run drafted (1-of-3 after each boss), read back from the
+// zones those cards now live in, so a finished run shows the
+// deck it built, not only its numbers.
+export function draftedRewardsHtml(state) {
+  const seen = new Set();
+  const rewards = [];
+  for (const zone of [state.deck, state.hand, state.discard, state.chainCards, state.table]) {
+    for (const card of zone || []) {
+      if (card.kind === 'reward' && !seen.has(card.id)) {
+        seen.add(card.id);
+        rewards.push(card);
+      }
+    }
+  }
+  if (rewards.length === 0) {
+    return `<div class="rewards-panel"><div class="rewards-title">REWARDS DRAFTED — 1-OF-3 AFTER EACH BOSS</div>
+    <p class="rewards-none">No reward drafted — this run fell before the first draft.</p></div>`;
+  }
+  const cards = rewards.map((card) => cardElement(card, { size: 'reward', inert: true })).join('');
+  return `<div class="rewards-panel"><div class="rewards-title">REWARDS DRAFTED (${rewards.length}) — 1-OF-3 AFTER EACH BOSS</div>
+  <div class="rewards-row">${cards}</div></div>`;
+}
+
 export function renderVictory(state, ui) {
   return `<div class="screen screen-end screen-victory">
     <div class="victory-flourish">${bossPortraitSvg(3, 120)}</div>
     <h2 class="end-heading end-heading-win">VICTORY</h2>
     <p class="end-sub">The Ember Giant falls. The ledger balances in your favour.</p>
     ${runStatsHtml(state)}
-    <div class="ledger-panel"><div class="ledger-title">RUN LEDGER — HOW A RUN ENDS</div>${endConditionsHtml('won')}</div>
+    ${draftedRewardsHtml(state)}
     <button class="btn btn-play" data-action="play">Play Again</button>
     ${ui.helpOpen ? renderHelpOverlay() : ''}
   </div>`;
@@ -302,7 +330,7 @@ export function renderDefeat(state, ui) {
     <h2 class="end-heading end-heading-lose">DEFEAT</h2>
     <p class="end-sub">${state.loseReason || 'The hearth goes cold.'}</p>
     ${runStatsHtml(state)}
-    <div class="ledger-panel"><div class="ledger-title">RUN LEDGER — HOW A RUN ENDS</div>${endConditionsHtml('lost')}</div>
+    ${draftedRewardsHtml(state)}
     <button class="btn btn-play" data-action="play">Try Again</button>
     ${ui.helpOpen ? renderHelpOverlay() : ''}
   </div>`;

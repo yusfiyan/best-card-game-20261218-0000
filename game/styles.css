@@ -104,6 +104,8 @@ body {
 .card-chain { width: 122px; height: 142px; justify-content: center; animation: streakGlow 1.2s ease-in-out infinite; }
 .card-chain .card-top svg { width: 36px; height: 36px; }
 .card-draft { width: 200px; height: 278px; cursor: pointer; transition: transform 0.15s ease; animation: dealIn 0.4s ease both; }
+.card-reward { width: 176px; height: 200px; cursor: default; animation: dealIn 0.4s ease both; }
+.card-reward .card-top svg { width: 42px; height: 42px; }
 .card-draft:hover { transform: translateY(-10px) scale(1.05); }
 .card-selected { outline: 4px solid #ffd21a; transform: translateY(-12px); }
 .card-dim { opacity: 0.55; }
@@ -115,13 +117,16 @@ body {
 .card-value-act { font-size: 30px; letter-spacing: 1px; padding-top: 10px; }
 .card-chain .card-value { font-size: 46px; }
 .card-draft .card-value { font-size: 58px; }
+.card-reward .card-value { font-size: 50px; }
 .card-suit-name { font-size: 16px; font-weight: bold; letter-spacing: 2px; color: var(--suit); }
 .card-name { font-size: 21px; font-weight: bold; }
 .card-chain .card-name { font-size: 17px; }
 .card-draft .card-name { font-size: 24px; }
+.card-reward .card-name { font-size: 21px; }
 .card-text { font-size: 16px; line-height: 1.25; color: #4a2c12; }
 .card-chain .card-text { display: none; }
 .card-draft .card-text { font-size: 16px; }
+.card-reward .card-text { font-size: 15px; }
 .card-key { position: absolute; bottom: 6px; right: 8px; background: #2a1000; color: #ffd21a; font-size: 16px; font-weight: bold; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .card-mult-badge { position: absolute; top: -12px; right: -8px; background: #c22e12; color: #fff; font-size: 21px; font-weight: bold; padding: 3px 10px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
 .card-link-badge { background: #ff4d6d; color: #fff; font-size: 14px; font-weight: bold; text-align: center; border-radius: 8px; padding: 3px 4px; }
@@ -187,20 +192,22 @@ body {
 .draft-row { display: flex; gap: 22px; justify-content: center; }
 .draft-stats { font-size: 21px; font-weight: bold; margin-top: 18px; background: #2b1608; border: 2px solid #c98a2e; border-radius: 12px; padding: 8px 20px; }
 
-.end-heading { font-size: 78px; letter-spacing: 6px; line-height: 1.05; }
+.end-heading { font-size: 68px; letter-spacing: 6px; line-height: 1.05; }
 .end-heading-win { color: #ffd21a; text-shadow: 0 0 26px rgba(255,210,26,0.7); animation: victoryFlourish 0.9s ease both; }
 .end-heading-lose { color: #ff6b5e; text-shadow: 0 0 26px rgba(255,107,94,0.5); }
 @keyframes victoryFlourish { from { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.12); } to { transform: scale(1); opacity: 1; } }
-.end-sub { font-size: 23px; margin: 6px 0 10px; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 245px); gap: 14px; margin-bottom: 12px; }
-.stat { background: rgba(0,0,0,0.4); border: 2px solid #c98a2e; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
-.stat-value { font-size: 44px; font-weight: bold; color: #ffd21a; line-height: 1.1; }
+.end-sub { font-size: 22px; margin: 4px 0 8px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 245px); gap: 12px; margin-bottom: 10px; }
+.stat { background: rgba(0,0,0,0.4); border: 2px solid #c98a2e; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; }
+.stat-value { font-size: 40px; font-weight: bold; color: #ffd21a; line-height: 1.1; }
 .stat-label { font-size: 16px; letter-spacing: 2px; color: #c9a86a; }
-.ledger-panel { margin-bottom: 8px; }
-.ledger-title { font-size: 18px; letter-spacing: 2px; color: #c9a86a; margin-bottom: 9px; }
+.rewards-panel { margin-bottom: 4px; }
+.rewards-title { font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #ffd9a0; margin-bottom: 8px; }
+.rewards-row { display: flex; gap: 18px; justify-content: center; }
+.rewards-none { font-size: 19px; color: #c9a86a; }
 .victory-flourish { animation: bossBreathe 2.6s ease-in-out infinite; }
-.victory-flourish svg { width: 96px; height: 96px; }
-.screen-end .btn-play { font-size: 32px; padding: 14px 60px; margin-top: 10px; }
+.victory-flourish svg { width: 60px; height: 60px; }
+.screen-end .btn-play { font-size: 31px; padding: 12px 56px; margin-top: 8px; }
 
 /* ---------- help overlay ---------- */
 .overlay { position: absolute; inset: 0; background: rgba(8,4,2,0.82); display: flex; align-items: center; justify-content: center; z-index: 10; }
