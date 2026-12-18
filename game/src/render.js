@@ -104,7 +104,7 @@ export function chainHtml(state) {
   return `<div class="chain-wrap">
     <div class="chain-label">STREAK <span class="chain-mult">x${multiplier}</span> <span class="chain-links">${state.streakCount}-LINK ${state.streakSuit ? state.streakSuit.toUpperCase() : ''} CHAIN</span></div>
     <div class="chain-cards">${cards}</div>
-    <div class="chain-warning">streak burns deck: each streak card mills ${state.event.key === 'wind' ? 2 : state.event.key === 'cold-snap' ? 0 : 1} deck card${state.event.key === 'wind' ? 's' : ''} · embers cool -1 each turn</div>
+    <div class="chain-warning">STREAK BURNS DECK: −${state.event.key === 'wind' ? 2 : state.event.key === 'cold-snap' ? 0 : 1} per streak card · cools −1/turn</div>
   </div>`;
 }
 
@@ -138,7 +138,7 @@ export function playsPipsHtml(state) {
 }
 
 export function logHtml(state) {
-  const lines = state.log.slice(-4).map((line) => `<div class="log-line">${line}</div>`).join('');
+  const lines = state.log.slice(-2).map((line) => `<div class="log-line">${line}</div>`).join('');
   return `<div class="log-box">${lines}</div>`;
 }
 

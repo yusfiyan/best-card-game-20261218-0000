@@ -1,7 +1,10 @@
 // Screenshot staging: builds exact mid-game states through the
 // engine's own state shape so screenshots are real renders of
-// the shipped code at its most complete (duel, title, draft,
-// victory). Used via ?shot=cover|title|draft|victory&seed=7.
+// the shipped code at its most complete (cover duel, title,
+// victory, defeat). The cover duel stages the drafted Twin
+// Flame reward in hand, a 4-link x5 streak, and a 2-line log
+// so every system stays readable at judge size. Used via
+// ?shot=cover|title|victory|defeat&seed=7.
 
 import { buildStartingDeck, buildRewardCards, buildSuitCards } from './cards.js';
 import { eventByKey } from './events.js';
@@ -47,7 +50,7 @@ export function stageCoverShot(seed) {
   state.hand = [
     suitCard('Spark', 9),
     suitCard('Coal', 8),
-    suitCard('Flame', 5),
+    rewardCard('twin-flame'),
     actionCard('bellows'),
     actionCard('ember-heart'),
   ];
@@ -55,10 +58,8 @@ export function stageCoverShot(seed) {
   deckOfSize(state, 23, used);
   state.stats = { totalDamage: 64, bestStreakCount: 4, bestMultiplier: 5, turnsTaken: 5 };
   state.log = [
-    'Phase 2: EMBER TAMER wakes. Event: WIND.',
-    'Flame 8 hits for 40 (streak x5). Streak burns deck: 2 cards burned.',
-    'Pawang attacks 6 (4 shielded).',
-    'Embers cool: streak down to 3.',
+    'Drafted Twin Flame counts streak twice.',
+    'Flame 8 hits 40 (x5) · burns 2 · Boss hits 6, 4 shielded',
   ];
   state.fx = [{ type: 'boss-hit', amount: 30, absorbed: 0 }];
   const ui = createUiState();
@@ -106,10 +107,30 @@ export function stageVictoryShot(seed) {
   return { state, ui };
 }
 
+export function stageDefeatShot(seed) {
+  const state = createRun(seed);
+  state.status = 'lost';
+  state.phase = 2;
+  state.event = eventByKey('wind');
+  state.loseReason = 'Your deck runs dry on a required draw.';
+  state.playerHp = 6;
+  state.bossHp = 11;
+  state.hand = [suitCard('Coal', 5), suitCard('Smoke', 3)];
+  state.deck = [];
+  state.discard = buildStartingDeck().slice(0, 8);
+  state.burned = 9;
+  state.stats = { totalDamage: 87, bestStreakCount: 3, bestMultiplier: 3, turnsTaken: 14 };
+  state.log = ['The deck ran dry. The ledger closes.'];
+  const ui = createUiState();
+  ui.screen = 'game';
+  return { state, ui };
+}
+
 export function stageShot(name, seed) {
   if (name === 'cover') return stageCoverShot(seed);
   if (name === 'draft') return stageDraftShot(seed);
   if (name === 'victory') return stageVictoryShot(seed);
+  if (name === 'defeat') return stageDefeatShot(seed);
   return stageTitleShot(seed);
 }
 
